@@ -1,0 +1,71 @@
+Frozen note, study 349, "The demand for AI skills in the labor market" (Alekseeva, Azar, Gine, Samila and Taska, 2021)
+Written: Mon Dec 28 15:02:01 PST 2026 (clock from `date`, pasted as printed). Never changed after this line; later additions go below, dated.
+
+ROUTE
+Route 3 of the round note of 28 December: the key data (Burning Glass Technologies job postings, now sold by Lightcast) are bought from a
+vendor; the firm part of the paper also uses Compustat (licensed). No result of the paper runs on public data: Figure 1 (AI share by year),
+Tables 3 to 5 and every appendix table rest on the postings. So code of ours, written from the paper, tested on made-up files. Level 4 at most,
+mark "our code, never run on the authors' data".
+
+MAIN NUMBER (never computed here on real data)
+Table 3, column 3 (page 39 of the accepted manuscript of 5 May 2021): coefficient on AI = 0.107, standard error 0.0131, N = 9,923,378,
+R-squared 0.701, with year-month, CBSA x SOC and firm fixed effects. The text (page 19) and the abstract read it as "11%".
+Runner-ups built by the same code: Table 3 columns 1, 2 and 4 (column 4 = 0.0514, the "5%" of the abstract) and the AI share by year of
+equation 1 (Figure 1, page 10 text: 0.18% in 2010 to 0.63% in 2018).
+Match rule (for anyone with the data): within 4 percent of 0.107 and rounding to 0.11 (the printed digits), same sign; standard error reported
+beside it. On made-up files no comparison with the paper is possible or made. The printed numbers never enter code/.
+
+INPUTS
+1. The paper itself, accepted manuscript, https://lirias.kuleuven.be/retrieve/0d1a16de-e2c3-4a25-9d68-6a14ecac338b,
+   sha256 360e3e7f1be2b6d669189d20ba488fc3349787820fd0b33ee1ac9d6282fda114. The code reads the list of 71 AI skills of Table A1
+   (pages 45 and 46) from this file; the list is never typed into the code.
+2. Burning Glass postings (not held): the posting file ("main") and the skill file (one row per posting and skill), 2016 to July 2019
+   for the regressions, 2010 to July 2019 for the AI share. Column names follow the vendor's usual layout (BGTJobId, JobDate, Employer,
+   SOC, NAICS3, MSA, CleanTitle, MinSalary, MaxSalary, Internship; skill file BGTJobId, Skill). The paper does not print column names:
+   these are a named map in the settings file, to be edited for the real delivery.
+3. The map from Burning Glass skills to the ten control groups (Software, Computer, Cognitive, Social, Character, Writing, Customer
+   Service, Project Management, People Management, Finance and Accounting): defined in the Appendix of Deming and Noray (2019), not
+   printed in this paper. An input file (skill, group); not rebuilt here.
+
+STEPS
+a. Read Table A1 from the PDF by word positions (two columns, wrapped names joined); numbering must run 1..N without a gap.
+b. AI flag of a posting = at least one of its skills equals a Table A1 name (case and spacing ignored).
+c. Ten control flags = at least one skill of that group.
+d. Sample: years 2016 to 2019, Internship not 1, salary present, salary within the bounds below; log of salary.
+e. Equation 7 (page 18) by OLS with the fixed effects absorbed (alternating projections to a tight tolerance), each column on its own
+   sample (rows with a blank in any of its fixed effects dropped), singleton cells dropped until none is left.
+f. Standard errors clustered three ways by CBSA, 6-digit SOC and 3-digit NAICS (Table 3 note), Cameron, Gelbach and Miller sums.
+g. AI share by year = AI postings / all postings, internships out (Table 1 Panel A note; footnote 2).
+
+CHOICES THE PAPER LEAVES OPEN (switch in code/settings.json, default and why)
+- salary_field: "mid" = mean of MinSalary and MaxSalary, the one present when only one is. The paper says only "salary offered" (page 18).
+- salary_bounds: keep 10,000 to 350,000. Table 1 (page 36) prints min 10,005 and max 350,000 for salaries; a no-op if the vendor cut already.
+- hourly: keep as delivered (the vendor's yearly figures). The paper is silent.
+- firm_id: the Employer name, trimmed and in lower case; blank employer = no firm, dropped from firm columns. The paper does not say how a firm
+  is identified in the postings (inferred from the drop of N from column 1 to column 2).
+- market: 6-digit SOC x MSA (CBSA) code; blank in either = dropped.
+- job_title: CleanTitle for column 4. The paper says "job title" only.
+- singletons: dropped iteratively (assumed Stata reghdfe practice; the drop from 9,978,996 in column 2 to 9,923,378 in column 3 fits it).
+- ai_match: exact name match, case-insensitive. A substring match would flag e.g. "Machine Learning" inside longer skill names.
+- se_small_sample: each of the seven cluster terms scaled by G/(G-1) with G its own cluster count, times (N-1)/(N-K), K = slope
+  regressors. Not stated in the paper; affects only the standard errors.
+- percent reading: the paper reads log points as percent (0.107 as "11%"); we report b and exp(b)-1 beside each other.
+
+TESTS THAT MUST FAIL (planted errors, run on made-up files with a known true AI effect that is not the paper's number)
+1. internships kept (made-up internships pay much less and ask AI skills more often): the estimate leaves the band around the truth.
+2. skills joined on a wrong key (JobDate in place of BGTJobId): the AI flag is wrong, the estimate leaves the band.
+3. substring AI match: flags made-up decoy skills that contain an AI name, the estimate moves.
+4. firm fixed effect left out in column 3 (made-up firms that ask AI pay more): the estimate leaves the band.
+Plus: the fixed-effects solver equals plain OLS with dummy variables on a small made-up file; the Table A1 reader returns numbers 1..N with
+no gap and no duplicate name.
+
+WHAT I HAD SEEN BEFORE THIS NOTE
+The paper in full where it bears on the chain: Table 3 (all columns), Table 1, Table A1, Section 4 and equation 7; the two triage sections on
+the project's notes on the study. No data of the authors exist to see.
+
+ADDED Mon Dec 28 15:03:10 PST 2026 (forgotten point, not a change): Table A1 prints "Vowpal" (68) and "Wabbit" (69) as two items, where the tool is one name. Read as
+printed by default; with the exact match neither part flags a skill named "Vowpal Wabbit". Switch join_split_items (default false) joins
+two consecutive one-word items when their joined name is a skill in the delivered skill file. Expected effect on the main number: none
+visible (a rare skill).
+
+[Public copy, 28 December 2026: the name of an internal notes page was replaced by "the project's notes on the study". Nothing else changed.]

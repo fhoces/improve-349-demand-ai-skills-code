@@ -1,0 +1,14 @@
+result	check	pair
+PASS	solver = dummy OLS, coefficient	0.2918899285 vs 0.2918899285
+PASS	solver = dummy OLS, clustered se	0.0352755907 vs 0.0352755907
+PASS	singletons dropped until none is left	[1, 1, 1, 1, 0, 0, 0]
+PASS	Table A1: items read, numbered 1..N without gap	71 vs 71 printed
+PASS	Table A1: no page number or ligature in a name	last item 'Xgboost', item 5 'Artificial Intelligence'
+PASS	made-up files, column 2: AI within 0.03 of the true effect	0.1462 (se 0.0102) vs 0.15
+PASS	made-up files, column 3: AI within 0.03 of the true effect	0.1527 (se 0.0069) vs 0.15
+PASS	made-up files, column 4: AI within 0.03 of the true effect	0.1514 (se 0.0071) vs 0.15
+PASS	AI share by year = generator's count	2018: 2266/67650 vs 2266/67650; years differing []
+PASS	planted error caught: internships kept	0.0409 vs 0.15, band 0.03
+PASS	planted error caught: skills joined on the wrong key (JobDate)	run stopped: STOP: the AI flag does not vary in the sample of column with yearmonth+naics3+market (check the join key and the skill n
+PASS	planted error caught: AI names matched as substrings	-0.1785 vs 0.15, band 0.03
+PASS	planted error caught: firm fixed effect left out of column 3	0.2760 vs 0.15, band 0.03

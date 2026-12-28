@@ -1,0 +1,56 @@
+{
+  "_about": "Every open choice of the build, with its place in the paper (accepted manuscript of 5 May 2021). Edit here, never in the code.",
+
+  "paper_pdf": "paper.pdf",
+  "postings_dir": "postings",
+  "skills_dir": "skills",
+  "skill_group_map": "skill_groups.tsv",
+  "file_sep": "\t",
+
+  "posting_cols": {
+    "_about": "Burning Glass posting file. The paper names the fields (page 6) but not the columns: these are the vendor's usual names; edit for your delivery.",
+    "job_id": "BGTJobId", "date": "JobDate", "employer": "Employer", "soc": "SOC", "naics3": "NAICS3",
+    "cbsa": "MSA", "title": "CleanTitle", "min_salary": "MinSalary", "max_salary": "MaxSalary", "internship": "Internship"
+  },
+  "skill_cols": {"job_id": "BGTJobId", "skill": "Skill"},
+
+  "share_years": [2010, 2019],
+  "regression_years": [2016, 2019],
+  "_regression_years": "page 18: 'job posting-level data from 2016 until 2019'",
+
+  "drop_internships": true,
+  "_drop_internships": "Table 1 and Table 3 notes: 'excluding internships'",
+
+  "salary_field": "mid",
+  "_salary_field": "page 18 says only 'salary offered'. mid = mean of min and max, the one present if only one; or 'min' or 'max'",
+  "salary_bounds": [10000, 350000],
+  "_salary_bounds": "Table 1 (page 36) prints min 10,005 and max 350,000; null = no bounds",
+
+  "firm_id": "employer_lower",
+  "_firm_id": "not stated; employer name trimmed and lower case; blank = no firm",
+
+  "ai_match": "exact",
+  "_ai_match": "Table A1 is a list of skill names of the vendor's taxonomy (page 8); exact = same name, case and spacing ignored; 'substring' is a planted error",
+  "join_split_items": false,
+  "_join_split_items": "Table A1 prints 'Vowpal' (68) and 'Wabbit' (69) apart; true joins two consecutive one-word items whose joined name is a delivered skill",
+
+  "control_groups": ["Software", "Computer", "Cognitive", "Social", "Character", "Writing", "Customer Service", "Project Management", "People Management", "Finance & Accounting"],
+  "_control_groups": "footnote 11, page 18; the skills of each group come from the Appendix of Deming and Noray (2019), an input file",
+
+  "columns": {
+    "_about": "Table 3 (page 39): fixed effects of each column",
+    "1": ["yearmonth", "naics3", "market"],
+    "2": ["yearmonth", "firm"],
+    "3": ["yearmonth", "market", "firm"],
+    "4": ["yearmonth", "market", "firm", "title"]
+  },
+  "main_column": "3",
+  "clusters": ["cbsa", "soc", "naics3"],
+  "_clusters": "Table 3 note: 'clustered by CBSA, SOC, and 3-digit NAICS'",
+  "drop_singletons": true,
+  "_drop_singletons": "not stated; assumed Stata reghdfe practice (N falls from 9,978,996 in column 2 to 9,923,378 in column 3)",
+  "se_small_sample": "per_term",
+  "_se_small_sample": "not stated; per_term = each cluster term times G/(G-1), all times (N-1)/(N-K)",
+  "fe_tolerance": 1e-10,
+  "chunk_rows": 2000000
+}
