@@ -5,8 +5,8 @@
 | Study | The demand for AI skills in the labor market |
 | Authors | Liudmila Alekseeva, José Azar, Mireia Giné, Sampsa Samila and Bledi Taska, 2021 (Labour Economics, vol. 71, 102002) |
 | Version used | The authors' accepted manuscript of 5 May 2021, https://lirias.kuleuven.be/retrieve/0d1a16de-e2c3-4a25-9d68-6a14ecac338b (not the typeset article) |
-| Census score before | 3 of 7: code not published |
-| Census score after | 4 of 7: code written from the paper, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: code not published |
+| Census score after | 3 of 6: code written from the paper, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 4.77 dollars at API list prices: 2.54 for the searches, the code and its checks and 2.23 for the second check and this repository |
